@@ -29,7 +29,7 @@
             @foreach ($categories as $category)
                 <tr>
                     <td>
-                        <span class="font-medium text-stone-900">{!! str_repeat('&nbsp;&nbsp;', $category->depth) !!}{{ $category->depth > 0 ? '↳ ' : '' }}{{ $category->name }}</span>
+                        <span class="font-medium text-stone-900">{{ $category->name }}</span>
                     </td>
                     <td><span class="badge-stone">{{ $category->products_count }}</span></td>
                     <td>

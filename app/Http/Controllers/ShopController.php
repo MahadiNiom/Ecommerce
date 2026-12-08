@@ -26,7 +26,7 @@ class ShopController extends Controller
 
         return view('shop.index', [
             'products' => $products,
-            'categories' => Category::tree(),
+            'categories' => Category::orderBy('name')->get(),
             'brands' => Brand::withCount('products')->orderBy('name')->get(),
             'tags' => Tag::withCount('products')->orderBy('name')->get(),
             'filters' => $request->only(['q', 'category', 'brand', 'tag']),

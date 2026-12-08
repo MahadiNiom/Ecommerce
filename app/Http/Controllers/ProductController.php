@@ -22,7 +22,7 @@ class ProductController extends Controller
 
     public function create(): View
     {
-        $categories = Category::tree();
+        $categories = Category::orderBy('name')->get();
         $brands = Brand::orderBy('name')->get();
         $tags = Tag::orderBy('name')->get();
 
@@ -46,7 +46,7 @@ class ProductController extends Controller
 
     public function edit(Product $product): View
     {
-        $categories = Category::tree();
+        $categories = Category::orderBy('name')->get();
         $brands = Brand::orderBy('name')->get();
         $tags = Tag::orderBy('name')->get();
 

@@ -18,17 +18,8 @@ class StoreCategoryRequest extends FormRequest
      */
     public function rules(): array
     {
-        $nameRule = Rule::unique(Category::class, 'name');
-
-        if ($this->input('parent_id') !== null) {
-            $nameRule->where('parent_id', $this->input('parent_id'));
-        } else {
-            $nameRule->whereNull('parent_id');
-        }
-
         return [
-            'name' => ['required', 'string', 'max:255', $nameRule],
-            'parent_id' => ['nullable', 'exists:categories,id'],
+            'name' => ['required', 'string', 'max:255', Rule::unique(Category::class, 'name')],
         ];
     }
 }

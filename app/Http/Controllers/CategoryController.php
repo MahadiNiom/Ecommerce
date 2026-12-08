@@ -12,7 +12,7 @@ class CategoryController extends Controller
 {
     public function index(): View
     {
-        $categories = Category::tree();
+        $categories = Category::withCount('products')->orderBy('name')->get();
 
         return view('categories.index', compact('categories'));
     }
@@ -21,7 +21,6 @@ class CategoryController extends Controller
     {
         return view('categories.create', [
             'category' => new Category,
-            'parents' => Category::tree(),
         ]);
     }
 
@@ -34,9 +33,7 @@ class CategoryController extends Controller
 
     public function edit(Category $category): View
     {
-        $parents = Category::tree()->reject(fn (Category $candidate) => in_array($candidate->id, $category->subtreeIds(), true));
-
-        return view('categories.edit', compact('category', 'parents'));
+        return view('categories.edit', compact('category'));
     }
 
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse

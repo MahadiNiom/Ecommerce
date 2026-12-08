@@ -3,6 +3,12 @@
 @section('title', 'Shop - ' . config('app.name'))
 
 @section('content')
+    @php
+        $categoryOptions = $categories->map(fn ($category) => ['value' => (string) $category->id, 'label' => $category->name])->all();
+        $brandOptions = $brands->map(fn ($brand) => ['value' => (string) $brand->id, 'label' => $brand->name])->all();
+        $tagOptions = $tags->map(fn ($tag) => ['value' => (string) $tag->id, 'label' => $tag->name])->all();
+    @endphp
+
     <div class="flex flex-col gap-1 animate-fade-in-up">
         <h1 class="page-title">Shop</h1>
         <p class="page-subtitle">
@@ -15,45 +21,36 @@
     </div>
 
     {{-- Filters --}}
-    <form action="{{ route('shop.index') }}" method="GET" class="card mt-6 animate-fade-in-up p-4 [animation-delay:0.1s] sm:p-5">
+    <form action="{{ route('shop.index') }}" method="GET" class="card relative z-30 mt-6 animate-fade-in-up p-4 [animation-delay:0.1s] sm:p-5">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto_auto]">
             <div>
                 <label for="q" class="label">Search</label>
                 <input id="q" name="q" value="{{ request('q') }}" class="input" placeholder="Search products" autocomplete="off">
             </div>
-            <div>
-                <label for="category" class="label">Category</label>
-                <select id="category" name="category" class="select">
-                    <option value="">All categories</option>
-                    @foreach ($categories as $category)
-                        <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
-                            {{ $category->name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label for="brand" class="label">Brand</label>
-                <select id="brand" name="brand" class="select">
-                    <option value="">All brands</option>
-                    @foreach ($brands as $brand)
-                        <option value="{{ $brand->id }}" {{ request('brand') == $brand->id ? 'selected' : '' }}>
-                            {{ $brand->name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label for="tag" class="label">Tag</label>
-                <select id="tag" name="tag" class="select">
-                    <option value="">All tags</option>
-                    @foreach ($tags as $tag)
-                        <option value="{{ $tag->id }}" {{ request('tag') == $tag->id ? 'selected' : '' }}>
-                            {{ $tag->name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+            <x-filter-select
+                name="category"
+                label="Category"
+                placeholder="All categories"
+                search-placeholder="Search categories"
+                :initial="request('category')"
+                :options="$categoryOptions"
+            />
+            <x-filter-select
+                name="brand"
+                label="Brand"
+                placeholder="All brands"
+                search-placeholder="Search brands"
+                :initial="request('brand')"
+                :options="$brandOptions"
+            />
+            <x-filter-select
+                name="tag"
+                label="Tag"
+                placeholder="All tags"
+                search-placeholder="Search tags"
+                :initial="request('tag')"
+                :options="$tagOptions"
+            />
             <div class="flex items-end gap-2">
                 <button type="submit" class="btn-primary w-full sm:w-auto">Filter</button>
             </div>

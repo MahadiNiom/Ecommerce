@@ -21,18 +21,6 @@
                         <span class="error-text">{{ $message }}</span>
                     @enderror
                 </div>
-                <div class="field">
-                    <label for="parent_id" class="label">Parent category</label>
-                    <select id="parent_id" name="parent_id" class="select">
-                        <option value="">-- None (top level) --</option>
-                        @foreach ($parents as $parent)
-                            <option value="{{ $parent->id }}" {{ old('parent_id', $category->parent_id) == $parent->id ? 'selected' : '' }}>{{ $parent->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('parent_id')
-                        <span class="error-text">{{ $message }}</span>
-                    @enderror
-                </div>
                 <div class="flex items-center justify-end gap-3">
                     <a href="{{ route('categories.index') }}" class="btn-ghost">Cancel</a>
                     <button type="submit" class="btn-primary">Save changes</button>
