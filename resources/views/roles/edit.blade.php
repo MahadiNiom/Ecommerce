@@ -1,4 +1,4 @@
-@extends('base')
+@extends('layouts.dashboard')
 
 @section('title', 'Edit Role - ' . config('app.name'))
 

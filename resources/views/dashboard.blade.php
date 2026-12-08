@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dashboard')
 
 @section('title', 'Dashboard - ' . config('app.name'))
 
@@ -39,34 +39,6 @@
     </div>
 
     {{-- Quick links --}}
-    @if (\App\Support\Permissions::canAny(auth()->user(), \App\Support\Permissions::catalog()))
-        <div class="card mt-8 p-6 animate-fade-in-up [animation-delay:0.3s]">
-            <h2 class="text-lg font-bold text-stone-900">Manage your store</h2>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                @if (\App\Support\Permissions::canAny(auth()->user(), \App\Support\Permissions::products()))
-                    <a href="{{ route('products.index') }}" class="btn-outline justify-start">
-                        <span class="text-lg">&#128230;</span> Products
-                    </a>
-                @endif
-                @if (\App\Support\Permissions::canAny(auth()->user(), \App\Support\Permissions::categories()))
-                    <a href="{{ route('categories.index') }}" class="btn-outline justify-start">
-                        <span class="text-lg">&#128193;</span> Categories
-                    </a>
-                @endif
-                @if (\App\Support\Permissions::canAny(auth()->user(), \App\Support\Permissions::brands()))
-                    <a href="{{ route('brands.index') }}" class="btn-outline justify-start">
-                        <span class="text-lg">&#127991;</span> Brands
-                    </a>
-                @endif
-                @if (\App\Support\Permissions::canAny(auth()->user(), \App\Support\Permissions::tags()))
-                    <a href="{{ route('tags.index') }}" class="btn-outline justify-start">
-                        <span class="text-lg">&#127991;</span> Tags
-                    </a>
-                @endif
-            </div>
-        </div>
-    @endif
-
     <div class="card mt-8 p-6 animate-fade-in-up [animation-delay:0.35s]">
         <h2 class="text-lg font-bold text-stone-900">Your activity</h2>
         <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

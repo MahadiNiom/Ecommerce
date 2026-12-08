@@ -1,20 +1,9 @@
 @php
     $cartCount = auth()->user()?->cart?->items()->count() ?? 0;
     $wishlistCount = auth()->user()?->wishlistItems()->count() ?? 0;
-    $user = auth()->user();
-    $canViewProducts = \App\Support\Permissions::canAny($user, \App\Support\Permissions::products());
-    $canViewInventory = \App\Support\Permissions::canAny($user, [\App\Support\Permissions::VIEW_PRODUCTS]);
-    $canViewCategories = \App\Support\Permissions::canAny($user, \App\Support\Permissions::categories());
-    $canViewBrands = \App\Support\Permissions::canAny($user, \App\Support\Permissions::brands());
-    $canViewTags = \App\Support\Permissions::canAny($user, \App\Support\Permissions::tags());
-    $canViewOrders = \App\Support\Permissions::canAny($user, \App\Support\Permissions::orders());
-    $canViewRoles = \App\Support\Permissions::canAny($user, \App\Support\Permissions::roles());
-    $canViewPermissions = \App\Support\Permissions::canAny($user, \App\Support\Permissions::permissions());
-    $canViewUsers = \App\Support\Permissions::canAny($user, \App\Support\Permissions::users());
-    $showManage = $canViewProducts || $canViewCategories || $canViewBrands || $canViewTags || $canViewOrders || $canViewRoles || $canViewPermissions || $canViewUsers;
 @endphp
 
-<nav x-data="{ mobileOpen: false, manageOpen: false, userOpen: false }"
+<nav x-data="{ mobileOpen: false, userOpen: false }"
      class="sticky top-0 z-40 border-b border-stone-200/70 bg-white/80 backdrop-blur-lg">
     <div class="mx-auto flex min-h-16 w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
 
@@ -35,51 +24,6 @@
 
             @auth
                 <a href="{{ route('orders.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900">Orders</a>
-
-                @if ($showManage)
-                    <div class="relative">
-                        <button type="button" @click="manageOpen = !manageOpen" @click.outside="manageOpen = false"
-                                class="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900">
-                            Manage
-                            <svg class="h-4 w-4 transition-transform" :class="manageOpen && 'rotate-180'" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
-                        </button>
-                        <div x-show="manageOpen" x-transition:enter="transition origin-top duration-150 ease-out" x-transition:enter-start="scale-95 opacity-0" x-transition:enter-end="scale-100 opacity-100" x-transition:leave="transition duration-100 ease-in" x-transition:leave-start="scale-100 opacity-100" x-transition:leave-end="scale-95 opacity-0"
-                             class="absolute right-0 mt-2 w-52 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-lift">
-                            @if ($canViewProducts || $canViewCategories || $canViewBrands || $canViewTags)
-                                @if ($canViewProducts)
-                                    <a href="{{ route('products.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Products</a>
-                                @endif
-                                @if ($canViewInventory)
-                                    <a href="{{ route('admin.inventory.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Inventory</a>
-                                @endif
-                                @if ($canViewCategories)
-                                    <a href="{{ route('categories.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Categories</a>
-                                @endif
-                                @if ($canViewBrands)
-                                    <a href="{{ route('brands.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Brands</a>
-                                @endif
-                                @if ($canViewTags)
-                                    <a href="{{ route('tags.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Tags</a>
-                                @endif
-                            @endif
-                            @if ($canViewOrders)
-                                <a href="{{ route('admin.orders.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Manage Orders</a>
-                            @endif
-                            @if ($canViewRoles || $canViewPermissions || $canViewUsers)
-                                <div class="my-1 border-t border-stone-100"></div>
-                                @if ($canViewRoles)
-                                    <a href="{{ route('roles.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Roles</a>
-                                @endif
-                                @if ($canViewPermissions)
-                                    <a href="{{ route('permissions.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Permissions</a>
-                                @endif
-                                @if ($canViewUsers)
-                                    <a href="{{ route('users.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Users</a>
-                                @endif
-                            @endif
-                        </div>
-                    </div>
-                @endif
             @endauth
         </div>
 
@@ -181,39 +125,6 @@
             <a href="{{ route('shop.index') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100">Shop</a>
             @auth
                 <a href="{{ route('orders.index') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100">Orders</a>
-                @if ($canViewProducts || $canViewCategories || $canViewBrands || $canViewTags)
-                    <div class="my-1 border-t border-stone-100"></div>
-                    <p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-stone-400">Manage</p>
-                    @if ($canViewProducts)
-                        <a href="{{ route('products.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Products</a>
-                    @endif
-                    @if ($canViewInventory)
-                        <a href="{{ route('admin.inventory.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Inventory</a>
-                    @endif
-                    @if ($canViewCategories)
-                        <a href="{{ route('categories.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Categories</a>
-                    @endif
-                    @if ($canViewBrands)
-                        <a href="{{ route('brands.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Brands</a>
-                    @endif
-                    @if ($canViewTags)
-                        <a href="{{ route('tags.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Tags</a>
-                    @endif
-                @endif
-                @if ($canViewOrders)
-                    <a href="{{ route('admin.orders.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Manage Orders</a>
-                @endif
-                @if ($canViewRoles || $canViewPermissions || $canViewUsers)
-                    @if ($canViewRoles)
-                        <a href="{{ route('roles.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Roles</a>
-                    @endif
-                    @if ($canViewPermissions)
-                        <a href="{{ route('permissions.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Permissions</a>
-                    @endif
-                    @if ($canViewUsers)
-                        <a href="{{ route('users.index') }}" class="block rounded-xl px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-emerald-50 hover:text-emerald-800">Users</a>
-                    @endif
-                @endif
                 <div class="my-1 border-t border-stone-100"></div>
                 <a href="{{ route('dashboard') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100">Dashboard</a>
                 <a href="{{ route('profile.edit') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100">Profile</a>

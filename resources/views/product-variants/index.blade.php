@@ -1,4 +1,4 @@
-@extends('base')
+@extends('layouts.dashboard')
 
 @section('title', 'Product Variants for ' . $product->name)
 

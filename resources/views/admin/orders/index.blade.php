@@ -1,4 +1,4 @@
-@extends('base')
+@extends('layouts.dashboard')
 
 @section('title', 'Order Management - ' . config('app.name'))
 

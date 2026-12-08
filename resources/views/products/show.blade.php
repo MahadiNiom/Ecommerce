@@ -1,4 +1,4 @@
-@extends('base')
+@extends('layouts.dashboard')
 
 @section('title', $product->name . ' - ' . config('app.name'))
 
